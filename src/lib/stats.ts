@@ -66,7 +66,11 @@ export async function getAdminStats(): Promise<AdminStats> {
     ]);
 
   const soldOrders = orders.filter(
-    (order) => order.status === "confirmed" || order.status === "delivered",
+    (order) =>
+      order.status === "confirmed" ||
+      order.status === "packaged" ||
+      order.status === "sent" ||
+      order.status === "delivered",
   );
 
   let totalRevenue = 0;
@@ -176,6 +180,8 @@ export async function getAdminStats(): Promise<AdminStats> {
       total: orders.length,
       pending: countBy("pending"),
       confirmed: countBy("confirmed"),
+      packaged: countBy("packaged"),
+      sent: countBy("sent"),
       delivered: countBy("delivered"),
       cancelled: countBy("cancelled"),
     },

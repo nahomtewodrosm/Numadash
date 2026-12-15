@@ -8,11 +8,15 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
+const INSTALL_DISMISSED_KEY = "hif-install-prompt-dismissed-v1";
+
 export function InstallPrompt() {
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (window.localStorage.getItem(INSTALL_DISMISSED_KEY) === "true") return;
+
     const handleBeforeInstall = (value: Event) => {
       value.preventDefault();
       setEvent(value as BeforeInstallPromptEvent);
@@ -33,6 +37,7 @@ export function InstallPrompt() {
         className="grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:text-ink"
         aria-label="Dismiss install prompt"
         onClick={() => {
+          window.localStorage.setItem(INSTALL_DISMISSED_KEY, "true");
           setVisible(false);
           setEvent(null);
         }}
@@ -45,6 +50,7 @@ export function InstallPrompt() {
         onClick={async () => {
           await event.prompt();
           await event.userChoice;
+          window.localStorage.setItem(INSTALL_DISMISSED_KEY, "true");
           setVisible(false);
           setEvent(null);
         }}

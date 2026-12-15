@@ -169,7 +169,8 @@ export async function updateOrderStatus(
     previous === "pending";
   const shouldRestoreStock =
     status === "cancelled" &&
-    (previous === "confirmed" || previous === "delivered");
+    previous !== "pending" &&
+    previous !== "cancelled";
 
   if (shouldReserveStock) {
     for (const item of order.items) {
@@ -200,7 +201,12 @@ export async function updateOrderStatus(
   }
 
   order.status = status;
-  if (status === "confirmed" || status === "delivered") {
+  if (
+    status === "confirmed" ||
+    status === "packaged" ||
+    status === "sent" ||
+    status === "delivered"
+  ) {
     order.confirmedAt = order.confirmedAt ?? new Date();
   }
   await order.save();

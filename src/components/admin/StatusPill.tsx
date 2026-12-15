@@ -4,6 +4,8 @@ import type { OrderStatus } from "@/types/catalog";
 const labels: Record<OrderStatus, string> = {
   pending: "Pending",
   confirmed: "Confirmed",
+  packaged: "Packaged",
+  sent: "Sent",
   delivered: "Delivered",
   cancelled: "Cancelled",
 };

@@ -7,6 +7,7 @@ import {
   TikTokIcon,
 } from "@/components/ui/Icons";
 import { site } from "@/lib/site";
+import { MerkatoMap } from "@/components/layout/MerkatoMap";
 
 const footerNav = [
   { href: "/shop", label: "Shop all" },
@@ -19,7 +20,29 @@ const footerNav = [
 export function SiteFooter() {
   return (
     <footer id="contact" className="border-t border-line bg-paper-deep">
-      <div className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_1.02fr] lg:gap-20 lg:py-24">
+      <div className="relative isolate min-h-[360px] overflow-hidden border-b border-line sm:min-h-[440px]">
+        <MerkatoMap />
+        <div className="pointer-events-none absolute inset-0 z-[400] bg-[linear-gradient(180deg,rgba(5,5,5,0.28),rgba(5,5,5,0.82)_82%)]" />
+        <div className="pointer-events-none absolute inset-0 z-[401] bg-[radial-gradient(circle_at_50%_42%,transparent_0%,rgba(5,5,5,0.12)_35%,rgba(5,5,5,0.82)_100%)]" />
+        <div className="container-page relative z-[402] flex min-h-[360px] items-end pb-10 sm:min-h-[440px] sm:pb-14">
+          <div className="map-title-reveal">
+            <p className="micro flex items-center gap-2 text-acid">
+              <span className="size-1.5 rounded-full bg-acid" />
+              Made in Merkato / Addis Ababa
+            </p>
+            <p className="display mt-4 text-[clamp(3.2rem,11vw,10rem)] leading-[0.72] text-ink">
+              HABESHA
+              <br />
+              <span className="text-stroke">IRON.</span>
+            </p>
+          </div>
+          <span className="absolute right-5 bottom-8 font-mono text-[8px] tracking-[0.14em] text-ink-soft/70 uppercase sm:right-8 sm:bottom-12 lg:right-12">
+            9.0300° N / 38.7400° E
+          </span>
+        </div>
+      </div>
+
+      <div className="container-page relative z-10 grid gap-12 py-16 lg:grid-cols-[1fr_1.02fr] lg:gap-20 lg:py-24">
         <div className="flex flex-col justify-between gap-10">
           <div>
             <p className="micro flex items-center gap-2 text-muted">

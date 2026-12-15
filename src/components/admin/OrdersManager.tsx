@@ -18,6 +18,8 @@ const FILTERS: Array<{ value: "all" | OrderStatus; label: string }> = [
   { value: "all", label: "All" },
   { value: "pending", label: "Pending" },
   { value: "confirmed", label: "Confirmed" },
+  { value: "packaged", label: "Packaged" },
+  { value: "sent", label: "Sent" },
   { value: "delivered", label: "Delivered" },
   { value: "cancelled", label: "Cancelled" },
 ];
@@ -59,9 +61,10 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
 
   async function setStatus(order: Order, status: OrderStatus) {
     if (status === "cancelled") {
-      const verb = order.status === "confirmed" || order.status === "delivered"
-        ? "Cancel this order and return the units to stock?"
-        : "Cancel this order?";
+      const verb =
+        order.status !== "pending"
+          ? "Cancel this order and return the units to stock?"
+          : "Cancel this order?";
       if (!window.confirm(verb)) return;
     }
 
@@ -92,9 +95,13 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
           ? "Order confirmed. Stock reserved."
           : status === "delivered"
             ? "Order marked delivered."
-            : status === "cancelled"
-              ? "Order cancelled."
-              : "Order updated.",
+            : status === "packaged"
+              ? "Order marked packaged."
+              : status === "sent"
+                ? "Order marked sent."
+                : status === "cancelled"
+                  ? "Order cancelled."
+                  : "Order updated.",
         "success",
       );
       router.refresh();
@@ -119,9 +126,17 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
             <span className="text-stroke">book.</span>
           </h1>
         </div>
-        <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
-          {(["pending", "confirmed", "delivered", "cancelled"] as const).map(
-            (status) => (
+        <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+          {(
+            [
+              "pending",
+              "confirmed",
+              "packaged",
+              "sent",
+              "delivered",
+              "cancelled",
+            ] as const
+          ).map((status) => (
               <div key={status} className="bg-surface px-4 py-3">
                 <p className="font-mono text-[7px] tracking-[0.1em] text-muted uppercase">
                   {status}
@@ -131,7 +146,9 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
                     "mt-1 font-mono text-lg",
                     status === "pending" && counts[status] > 0
                       ? "text-[#ffd352]"
-                      : status === "confirmed"
+                      : status === "confirmed" ||
+                          status === "packaged" ||
+                          status === "sent"
                         ? "text-acid"
                         : status === "cancelled"
                           ? "text-danger"
@@ -141,8 +158,7 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
                   {String(counts[status] ?? 0).padStart(2, "0")}
                 </p>
               </div>
-            ),
-          )}
+            ))}
         </div>
       </div>
 
@@ -319,12 +335,24 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
                     {order.status === "confirmed" ? (
                       <button
                         type="button"
-                        onClick={() => setStatus(order, "delivered")}
+                        onClick={() => setStatus(order, "packaged")}
                         disabled={busy}
                         className="btn-acid h-9 w-full"
                       >
                         <CheckIcon className="size-3.5" />
-                        {busy ? "Saving…" : "Mark delivered"}
+                        {busy ? "Saving…" : "Mark packaged"}
+                      </button>
+                    ) : null}
+
+                    {order.status === "packaged" ? (
+                      <button
+                        type="button"
+                        onClick={() => setStatus(order, "sent")}
+                        disabled={busy}
+                        className="btn-acid h-9 w-full"
+                      >
+                        <CheckIcon className="size-3.5" />
+                        {busy ? "Saving…" : "Mark sent"}
                       </button>
                     ) : null}
 
@@ -340,7 +368,8 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
                     ) : null}
 
                     {order.status === "pending" ||
-                    order.status === "confirmed" ? (
+                    order.status === "confirmed" ||
+                    order.status === "packaged" ? (
                       <button
                         type="button"
                         onClick={() => setStatus(order, "cancelled")}
@@ -371,7 +400,7 @@ export function OrdersManager({ initialOrders }: { initialOrders: Order[] }) {
       )}
 
       <p className="mt-5 font-mono text-[8px] leading-4 tracking-[0.1em] text-muted uppercase">
-        Confirming an order reserves stock. Cancelling a confirmed order puts
+        Confirming an order reserves stock. Cancelling a progressed order puts
         the units back on the rack.
       </p>
     </div>

@@ -20,7 +20,13 @@ export async function GET(request: Request) {
     const order = await getOrderByNumber(number);
 
     const admin = await getAdminSessionFromRequest(request);
-    if (!order || (!admin && !["pending", "confirmed", "delivered"].includes(order.status))) {
+    if (
+      !order ||
+      (!admin &&
+        !["pending", "confirmed", "packaged", "sent", "delivered"].includes(
+          order.status,
+        ))
+    ) {
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
     }
 

@@ -5,6 +5,7 @@ import { Collection } from "@/components/home/Collection";
 import { Manifesto } from "@/components/home/Manifesto";
 import { Categories } from "@/components/home/Categories";
 import { Cta } from "@/components/home/Cta";
+import { InstallPrompt } from "@/components/site/InstallPrompt";
 import { getPublicProducts } from "@/lib/products";
 import type { Product } from "@/types/catalog";
 import { site } from "@/lib/site";
@@ -43,6 +44,7 @@ export default async function Home() {
       <Manifesto />
       <Categories />
       <Cta />
+      <InstallPrompt />
     </>
   );
 }

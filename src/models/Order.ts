@@ -3,6 +3,8 @@ import { Schema, model, models, type Model } from "mongoose";
 export type OrderStatusRecord =
   | "pending"
   | "confirmed"
+  | "packaged"
+  | "sent"
   | "delivered"
   | "cancelled";
 
@@ -85,7 +87,7 @@ const orderSchema = new Schema<OrderRecord>(
     total: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: ["pending", "confirmed", "delivered", "cancelled"],
+      enum: ["pending", "confirmed", "packaged", "sent", "delivered", "cancelled"],
       default: "pending",
       index: true,
     },

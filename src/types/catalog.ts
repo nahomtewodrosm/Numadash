@@ -45,7 +45,13 @@ export interface CustomerDetails {
   telegram: string;
 }
 
-export type OrderStatus = "pending" | "confirmed" | "delivered" | "cancelled";
+export type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "packaged"
+  | "sent"
+  | "delivered"
+  | "cancelled";
 
 export interface OrderItem {
   productId: string;
@@ -119,6 +125,8 @@ export interface AdminStats {
     total: number;
     pending: number;
     confirmed: number;
+    packaged: number;
+    sent: number;
     delivered: number;
     cancelled: number;
   };

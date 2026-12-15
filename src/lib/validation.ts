@@ -140,7 +140,14 @@ export const replySchema = z.object({
 });
 
 export const orderStatusSchema = z.object({
-  status: z.enum(["pending", "confirmed", "delivered", "cancelled"]),
+  status: z.enum([
+    "pending",
+    "confirmed",
+    "packaged",
+    "sent",
+    "delivered",
+    "cancelled",
+  ]),
 });
 
 export function toFieldErrors(error: z.ZodError): Record<string, string> {

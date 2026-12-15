@@ -226,7 +226,12 @@ export function StatsOverview({ stats }: { stats: AdminStats }) {
         <KpiCard
           label="Total revenue"
           value={stats.totalRevenue}
-          note={`${stats.orders.confirmed + stats.orders.delivered} confirmed or delivered orders`}
+          note={`${
+            stats.orders.confirmed +
+            stats.orders.packaged +
+            stats.orders.sent +
+            stats.orders.delivered
+          } progressed orders`}
           money
           accent
         />

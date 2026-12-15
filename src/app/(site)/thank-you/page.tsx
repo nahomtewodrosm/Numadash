@@ -7,11 +7,11 @@ import {
   TelegramIcon,
 } from "@/components/ui/Icons";
 import { OrderLookup } from "@/components/site/OrderLookup";
+import { OrderProgress } from "@/components/site/OrderProgress";
 import { getOrderByNumber } from "@/lib/orders";
 import { formatDate, formatETB } from "@/lib/format";
 import { site } from "@/lib/site";
 import type { Order, OrderStatus } from "@/types/catalog";
-import { OrderLiveStatus } from "@/components/site/OrderLiveStatus";
 
 export const metadata: Metadata = {
   title: "Order received",
@@ -32,14 +32,24 @@ const STATUS_COPY: Record<
     note: "The workshop is checking stock. The admin will contact you on Telegram to confirm.",
   },
   confirmed: {
-    label: "Confirmed",
+    label: "Accepted",
     tone: "status-confirmed",
     note: "Stock is reserved. The admin will arrange delivery and payment with you on Telegram.",
   },
+  packaged: {
+    label: "Packaged",
+    tone: "status-packaged",
+    note: "Your equipment has been packed and is preparing to leave the workshop.",
+  },
+  sent: {
+    label: "Sent",
+    tone: "status-sent",
+    note: "Your order has been sent. The workshop will keep you updated on delivery.",
+  },
   delivered: {
-    label: "Delivered",
-    tone: "status-delivered",
-    note: "This order has been delivered. Thank you for building with Habesha Iron.",
+    label: "Sent",
+    tone: "status-sent",
+    note: "Your order has been sent. Thank you for building with Habesha Iron.",
   },
   cancelled: {
     label: "Cancelled",
@@ -105,7 +115,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
                 </p>
               </div>
 
-              <div className="border border-line bg-surface p-5 sm:p-6">
+              <div id="order-tracking" className="border border-line bg-surface p-5 sm:p-6">
                 <p className="micro text-muted">Order number</p>
                 <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
                   <p className="font-mono text-[clamp(1.1rem,3vw,1.5rem)] tracking-[0.04em] text-acid">
@@ -114,11 +124,10 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
                   <p className="text-sm text-ink-soft">{order.customer.name}</p>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <OrderLiveStatus
+                  <OrderProgress
                     orderNumber={order.orderNumber}
                     initialStatus={order.status}
                     initialUpdatedAt={order.updatedAt}
-                    statusCopy={STATUS_COPY}
                   />
                   <span className="font-mono text-[9px] tracking-[0.1em] text-muted uppercase">
                     {formatDate(order.createdAt)}
@@ -127,6 +136,13 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
                 <p className="mt-4 border-t border-line pt-4 text-xs leading-5 text-muted">
                   {status?.note}
                 </p>
+                <Link
+                  href="#order-tracking"
+                  className="btn-ghost mt-4 h-10 w-full"
+                >
+                  Track this order
+                  <ArrowRight className="size-3.5" />
+                </Link>
               </div>
             </div>
 
