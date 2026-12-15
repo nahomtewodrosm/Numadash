@@ -223,7 +223,7 @@ export function Hero() {
       <div className="pointer-events-none relative z-20 container-page flex min-h-[100svh] flex-col justify-end pt-28 pb-5">
         <div className="pointer-events-auto grid items-end gap-8 pb-8 lg:grid-cols-[1fr_auto]">
           <div className="max-w-xl">
-            <p className="hero-fade mt-4 max-w-md text-sm leading-6 text-ink-soft sm:text-[15px]">
+            <p className="hero-fade mt-4 pt-4 max-w-md text-sm leading-6 text-ink-soft sm:text-[15px]">
               Commercial-grade dumbbells, racks and cable stations. Cut,
               welded and finished by hand — then shipped to your floor
               anywhere in Ethiopia.

@@ -19,19 +19,17 @@ import type { Product } from "@/types/catalog";
 
 export function AddToCart({ product }: { product: Product }) {
   const router = useRouter();
-  const { addToCart } = useCart();
+  const { addToCart, items } = useCart();
   const toast = useToast();
   const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState(false);
+  const added = items.some((item) => item.productId === product.id);
   const soldOut = product.stock <= 0;
   const max = Math.max(1, product.stock);
 
   function add(thenGo = false) {
     if (soldOut) return;
     addToCart(product, quantity);
-    setAdded(true);
     toast(`${product.name} × ${quantity} added to cart.`, "success");
-    window.setTimeout(() => setAdded(false), 2000);
     if (thenGo) {
       router.push("/cart");
     }

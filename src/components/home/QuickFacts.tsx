@@ -74,7 +74,7 @@ export function QuickFacts() {
               <span className="text-stroke">that matter.</span>
             </h2>
           </div>
-          <p className="max-w-xs pb-2 text-sm leading-6 text-muted">
+          <p className="max-w-xs pt-4 pb-2 text-sm leading-6 text-muted">
             Not marketing math. These are the checks we run before anything
             leaves the workshop.
           </p>

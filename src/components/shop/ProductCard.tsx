@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import clsx from "clsx";
 import { useCart } from "@/components/cart/CartProvider";
 import { useToast } from "@/components/ui/Toast";
@@ -19,17 +18,15 @@ export function ProductCard({
   index?: number;
   className?: string;
 }) {
-  const { addToCart } = useCart();
+  const { addToCart, items } = useCart();
   const toast = useToast();
-  const [added, setAdded] = useState(false);
+  const added = items.some((item) => item.productId === product.id);
   const soldOut = product.stock <= 0;
 
   function handleAdd() {
     if (soldOut) return;
     addToCart(product, 1);
-    setAdded(true);
     toast(`${product.name} added to your cart.`, "success");
-    window.setTimeout(() => setAdded(false), 1500);
   }
 
   return (

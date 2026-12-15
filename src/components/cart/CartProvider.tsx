@@ -79,7 +79,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const hydrationTimer = window.setTimeout(() => {
-      setItems(readCartItems());
+      setItems((current) => (current.length ? current : readCartItems()));
       setHydrated(true);
     }, 0);
 
