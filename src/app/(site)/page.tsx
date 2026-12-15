@@ -3,7 +3,6 @@ import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { Collection } from "@/components/home/Collection";
 import { Manifesto } from "@/components/home/Manifesto";
-import { QuickFacts } from "@/components/home/QuickFacts";
 import { Categories } from "@/components/home/Categories";
 import { Cta } from "@/components/home/Cta";
 import { getPublicProducts } from "@/lib/products";
@@ -42,7 +41,6 @@ export default async function Home() {
       <Marquee />
       <Collection products={products} />
       <Manifesto />
-      <QuickFacts />
       <Categories />
       <Cta />
     </>

@@ -11,7 +11,7 @@ export function LanguageToggle() {
       className="inline-flex h-9 items-center rounded-full border border-line px-3 font-mono text-[9px] tracking-[0.12em] text-muted uppercase transition-colors hover:border-acid hover:text-acid"
       aria-label={language === "en" ? "Switch to Amharic" : "Switch to English"}
     >
-      {language === "en" ? "አማርኛ" : "EN"}
+      {language === "en" ? "EN" : "አማርኛ"}
     </button>
   );
 }

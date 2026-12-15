@@ -19,24 +19,26 @@ export function Manifesto() {
               <span className="size-1.5 rounded-full bg-acid" />
               03 — The workshop
             </p>
-            <h2 className="display mt-5 text-[clamp(3rem,7.4vw,7rem)]">
+            <h2 className="display mt-5 text-[clamp(3rem,7.4vw,7rem)] leading-[0.82] tracking-[-0.025em]">
               Not imports.
               <br />
               Not shortcuts.
               <br />
               <span className="text-acid">Made here.</span>
             </h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-ink-soft">
-              Habesha Iron started with one welding bay and a stubborn idea:
-              Ethiopian gyms should not have to import their strength. Today we
-              cut, weld and powder-coat commercial equipment in Addis — racks,
-              benches, cable stations — then deliver it to studios, hotels and
-              home floors across the country.
-            </p>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
-              No middlemen. No container waiting times. If a weld fails, you
-              call the workshop that made it. That is the whole point.
-            </p>
+            <div className="mt-7 max-w-lg space-y-5">
+              <p className="text-sm leading-7 text-ink-soft">
+                Habesha Iron started with one welding bay and a stubborn idea:
+                Ethiopian gyms should not have to import their strength. Today we
+                cut, weld and powder-coat commercial equipment in Addis — racks,
+                benches, cable stations — then deliver it to studios, hotels and
+                home floors across the country.
+              </p>
+              <p className="text-sm leading-7 text-muted">
+                No middlemen. No container waiting times. If a weld fails, you
+                call the workshop that made it. That is the whole point.
+              </p>
+            </div>
 
             <div className="mt-9 grid gap-px border border-line bg-line sm:grid-cols-2">
               {facts.map(([value, label]) => (

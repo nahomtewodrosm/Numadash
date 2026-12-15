@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CloseIcon } from "@/components/ui/Icons";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -27,6 +28,17 @@ export function InstallPrompt() {
   return (
     <div className="fixed inset-x-3 bottom-3 z-[75] mx-auto flex max-w-sm items-center justify-between gap-3 border border-acid/40 bg-surface px-4 py-3 shadow-panel">
       <p className="text-xs text-ink-soft">Install Habesha Iron for faster access.</p>
+      <button
+        type="button"
+        className="grid size-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:text-ink"
+        aria-label="Dismiss install prompt"
+        onClick={() => {
+          setVisible(false);
+          setEvent(null);
+        }}
+      >
+        <CloseIcon className="size-4" />
+      </button>
       <button
         type="button"
         className="btn-acid h-9 shrink-0 px-3"

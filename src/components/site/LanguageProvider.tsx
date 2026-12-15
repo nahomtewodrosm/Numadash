@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -24,16 +24,32 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const listeners = new Set<() => void>();
+
+function subscribeLanguage(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getLanguageSnapshot(): Language {
+  const saved = window.localStorage.getItem("hif-language");
+  return saved === "am" || saved === "en" ? saved : "en";
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "en";
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window === "undefined") return "en";
-    const saved = window.localStorage.getItem("hif-language");
-    return saved === "am" || saved === "en" ? saved : "en";
-  });
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
 
   const setLanguage = useCallback((next: Language) => {
-    setLanguageState(next);
     window.localStorage.setItem("hif-language", next);
+    listeners.forEach((listener) => listener());
   }, []);
 
   const toggleLanguage = useCallback(() => {
