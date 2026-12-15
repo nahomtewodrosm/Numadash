@@ -1,0 +1,151 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import {
+  addCartItem,
+  cartItemCount,
+  cartSubtotal,
+  CART_STORAGE_KEY,
+  updateCartQuantity,
+} from "@/lib/cart";
+import type { CartItem, Product } from "@/types/catalog";
+
+interface CartContextValue {
+  items: CartItem[];
+  hydrated: boolean;
+  count: number;
+  subtotal: number;
+  addToCart: (product: Product, quantity?: number) => void;
+  setQuantity: (productId: string, quantity: number) => void;
+  removeItem: (productId: string) => void;
+  clearCart: () => void;
+}
+
+const CartContext = createContext<CartContextValue | null>(null);
+
+const subscribeNoop = () => () => {};
+
+function readStoredItems(): CartItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const stored = window.localStorage.getItem(CART_STORAGE_KEY);
+    return stored ? sanitizeStoredItems(JSON.parse(stored)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function sanitizeStoredItems(value: unknown): CartItem[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((item): item is CartItem => {
+      if (!item || typeof item !== "object") return false;
+      const candidate = item as Partial<CartItem>;
+      return (
+        typeof candidate.productId === "string" &&
+        typeof candidate.name === "string" &&
+        typeof candidate.price === "number" &&
+        typeof candidate.quantity === "number"
+      );
+    })
+    .map((item) => ({
+      ...item,
+      quantity: Math.max(1, Math.floor(item.quantity)),
+      stock: Math.max(0, Math.floor(item.stock ?? 0)),
+      deliveryOptions: Array.isArray(item.deliveryOptions)
+        ? item.deliveryOptions
+        : [],
+      image: item.image ?? "",
+      slug: item.slug ?? "",
+    }));
+}
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState<CartItem[]>(readStoredItems);
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Storage can be full or blocked. The cart still works for this session.
+    }
+  }, [items, hydrated]);
+
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key !== CART_STORAGE_KEY) return;
+      try {
+        setItems(event.newValue ? sanitizeStoredItems(JSON.parse(event.newValue)) : []);
+      } catch {
+        setItems([]);
+      }
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  const addToCart = useCallback((product: Product, quantity = 1) => {
+    const incoming: CartItem = {
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      image: product.images[0] ?? "",
+      quantity,
+      stock: product.stock,
+      deliveryOptions: product.deliveryOptions,
+    };
+    setItems((current) => addCartItem(current, incoming));
+  }, []);
+
+  const setQuantity = useCallback((productId: string, quantity: number) => {
+    setItems((current) => updateCartQuantity(current, productId, quantity));
+  }, []);
+
+  const removeItem = useCallback((productId: string) => {
+    setItems((current) =>
+      current.filter((item) => item.productId !== productId),
+    );
+  }, []);
+
+  const clearCart = useCallback(() => setItems([]), []);
+
+  const value = useMemo<CartContextValue>(
+    () => ({
+      items,
+      hydrated,
+      count: cartItemCount(items),
+      subtotal: cartSubtotal(items),
+      addToCart,
+      setQuantity,
+      removeItem,
+      clearCart,
+    }),
+    [items, hydrated, addToCart, setQuantity, removeItem, clearCart],
+  );
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+export function useCart(): CartContextValue {
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error("useCart must be used inside CartProvider");
+  }
+  return context;
+}

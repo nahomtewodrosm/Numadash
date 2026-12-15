@@ -1,39 +1,43 @@
 import {
   clamp,
-  formatBoardDate,
-  formatDistance,
-  formatDuration,
-  formatScore,
-  initialsFor,
-  padScore,
+  formatETB,
+  formatDate,
+  formatNumber,
+  initials,
+  slugify,
 } from "@/lib/format";
 
-describe("score formatting", () => {
-  it("formats and pads leaderboard scores", () => {
-    expect(formatScore(12960)).toBe("12,960");
-    expect(padScore(42)).toBe("000042");
-    expect(padScore(1234567, 4)).toBe("1234567");
+describe("storefront formatting", () => {
+  it("formats Ethiopian Birr with no decimals", () => {
+    expect(formatETB(24500)).toBe("ETB 24,500");
+    expect(formatETB(0)).toBe("ETB 0");
+    expect(formatETB(-120)).toBe("ETB 0");
+    expect(formatETB(Number.NaN)).toBe("ETB 0");
   });
 
-  it("formats metres and kilometres", () => {
-    expect(formatDistance(845)).toBe("845 m");
-    expect(formatDistance(1540)).toBe("1.5 km");
+  it("formats plain numbers", () => {
+    expect(formatNumber(1234.6)).toBe("1,235");
+    expect(formatNumber(-4)).toBe("0");
   });
 
-  it("formats durations as minutes and seconds", () => {
-    expect(formatDuration(0)).toBe("0:00");
-    expect(formatDuration(125)).toBe("2:05");
+  it("formats dates defensively", () => {
+    expect(formatDate("2026-12-15T10:00:00.000Z")).toMatch(/Dec 2026/);
+    expect(formatDate("not-a-date")).toBe("—");
+    expect(formatDate(null)).toBe("—");
   });
 
-  it("derives initials from callsigns", () => {
-    expect(initialsFor("NOVA")).toBe("NO");
-    expect(initialsFor("IRON REX")).toBe("IR");
-    expect(initialsFor("")).toBe("??");
+  it("slugifies product names", () => {
+    expect(slugify("Habesha Hex Dumbbells 5–50 KG")).toBe(
+      "habesha-hex-dumbbells-5-50-kg",
+    );
+    expect(slugify("  Cable Crossover  ")).toBe("cable-crossover");
+    expect(slugify("!!!")).toBe("");
   });
 
-  it("formats board dates and guards invalid values", () => {
-    expect(formatBoardDate("2026-11-04T18:22:00.000Z")).toContain("Nov");
-    expect(formatBoardDate("not-a-date")).toBe("—");
+  it("derives initials for avatars", () => {
+    expect(initials("Habesha Iron")).toBe("HI");
+    expect(initials("admin")).toBe("A");
+    expect(initials("")).toBe("?");
   });
 
   it("clamps values into a range", () => {

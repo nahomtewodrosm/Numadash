@@ -2,20 +2,32 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NUMA RUN — 3D endless runner",
-    short_name: "NUMA RUN",
+    id: "/",
+    name: "Habesha Iron Fitness — Gym Equipment Manufacture",
+    short_name: "HABESHA IRON",
     description:
-      "A browser-native 3D endless runner with a global score leaderboard.",
+      "Commercial-grade gym equipment manufactured in Addis Ababa — dumbbells, racks, cable stations and cardio.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
-    background_color: "#080807",
-    theme_color: "#ef6b1b",
+    orientation: "portrait-primary",
+    background_color: "#050505",
+    theme_color: "#050505",
+    lang: "en-US",
+    categories: ["shopping", "fitness"],
+    prefer_related_applications: false,
     icons: [
       {
         src: "/icon.svg",
-        sizes: "any",
+        sizes: "512x512",
         type: "image/svg+xml",
         purpose: "any",
+      },
+      {
+        src: "/icon.svg",
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "maskable",
       },
     ],
   };

@@ -1,22 +1,129 @@
+import Link from "next/link";
+import { ContactForm } from "@/components/site/ContactForm";
+import { LogoMark } from "@/components/layout/Logo";
+import {
+  ArrowUpRight,
+  TelegramIcon,
+  TikTokIcon,
+} from "@/components/ui/Icons";
+import { site } from "@/lib/site";
+
+const footerNav = [
+  { href: "/shop", label: "Shop all" },
+  { href: "/#collection", label: "New arrivals" },
+  { href: "/#about", label: "The workshop" },
+  { href: "/cart", label: "Your cart" },
+  { href: "/admin", label: "Admin" },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-paper-deep">
-      <div className="container-page py-10 text-center">
-        <a
-          href="#top"
-          className="inline-flex items-start font-display text-xl font-bold tracking-[-0.04em] transition-colors hover:text-accent"
-        >
-          NUMA<span className="text-accent"> RUN</span>
-          <span className="ml-1 mt-0.5 font-sans text-[10px] text-muted">™</span>
-        </a>
-        <p className="mt-2 font-mono text-[9px] tracking-[0.16em] text-muted">
-          EXTINCTION IS INEVITABLE.
-        </p>
-        <div className="mt-7 border-t border-line pt-5 text-[11px] text-muted">
-          <p>
-            © 2026 NahomTewodros · NUMA RUN™
-          </p>
+    <footer id="contact" className="border-t border-line bg-paper-deep">
+      <div className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_1.02fr] lg:gap-20 lg:py-24">
+        <div className="flex flex-col justify-between gap-10">
+          <div>
+            <p className="micro flex items-center gap-2 text-muted">
+              <span className="size-1.5 rounded-full bg-acid" />
+              04 — Contact / custom builds
+            </p>
+            <h2 className="display mt-5 text-[clamp(2.8rem,7vw,6rem)]">
+              Let&apos;s build
+              <br />
+              your <span className="text-acid">floor.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-sm leading-6 text-muted">
+              One rack or a full commercial fit-out — tell us the space, the
+              numbers and the deadline. We manufacture in Addis, deliver across
+              Ethiopia and confirm every order personally on Telegram.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="border-t border-line pt-3">
+                <p className="micro text-muted">Workshop</p>
+                <p className="mt-2 text-sm text-ink-soft">{site.address}</p>
+                <p className="mt-1 text-xs text-muted">{site.hours}</p>
+              </div>
+              <div className="border-t border-line pt-3">
+                <p className="micro text-muted">Direct line</p>
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  className="mt-2 block text-sm text-ink-soft transition-colors hover:text-acid"
+                >
+                  {site.phone}
+                </a>
+                <a
+                  href={site.telegram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 block text-xs text-muted transition-colors hover:text-acid"
+                >
+                  {site.telegramHandle}
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-2">
+              <a
+                href={site.telegram}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost h-11"
+              >
+                <TelegramIcon className="size-4" />
+                Telegram
+                <ArrowUpRight className="size-3.5" />
+              </a>
+              <a
+                href={site.tiktok}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost h-11"
+              >
+                <TikTokIcon className="size-4" />
+                TikTok
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
+            {footerNav.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:text-acid"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
+
+        <ContactForm />
+      </div>
+
+      <div className="overflow-hidden border-y border-line">
+        <div className="flex items-center justify-between gap-6 px-5 py-7 sm:px-8 lg:px-12">
+          <LogoMark className="size-12 shrink-0 opacity-80 sm:size-16" />
+          <p className="display whitespace-nowrap text-[clamp(2.6rem,11vw,10rem)] leading-[0.72] text-stroke">
+            HABESHA IRON
+          </p>
+          <span className="hidden shrink-0 font-mono text-[9px] tracking-[0.16em] text-muted sm:block">
+            EST. ADDIS
+            <br />
+            2026
+          </span>
+        </div>
+      </div>
+
+      <div className="container-page flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-[9px] tracking-[0.12em] text-muted uppercase">
+          © {new Date().getFullYear()} Habesha Iron Fitness Manufacture · Addis
+          Ababa
+        </p>
+        <p className="font-mono text-[9px] tracking-[0.12em] text-muted uppercase">
+          {site.coordinates} · Built with steel & code
+        </p>
       </div>
     </footer>
   );

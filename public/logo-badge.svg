@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Habesha Iron Fitness Manufacture">
+  <circle cx="256" cy="256" r="250" fill="#050505" />
+  <circle cx="256" cy="256" r="243" fill="none" stroke="#c8ff00" stroke-width="7" />
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#c8ff00" stroke-width="1.5" opacity="0.55" />
+  <g transform="translate(256 196)">
+    <circle r="128" fill="none" stroke="#c8ff00" stroke-width="20" stroke-dasharray="19 13" opacity="0.95" />
+    <circle r="113" fill="#0b0b09" stroke="#c8ff00" stroke-width="7" />
+    <circle r="95" fill="none" stroke="#c8ff00" stroke-width="1.5" opacity="0.65" />
+    <g transform="rotate(-14)">
+      <rect x="-128" y="-24" width="18" height="48" rx="6" fill="#f3f3ea" />
+      <rect x="110" y="-24" width="18" height="48" rx="6" fill="#f3f3ea" />
+      <rect x="-106" y="-43" width="30" height="86" rx="8" fill="#c8ff00" />
+      <rect x="76" y="-43" width="30" height="86" rx="8" fill="#c8ff00" />
+      <rect x="-76" y="-9" width="152" height="18" rx="9" fill="#f3f3ea" />
+      <path d="M-44 -9v18M-22 -9v18M0 -9v18M22 -9v18M44 -9v18" stroke="#050505" stroke-width="3" opacity="0.7" />
+    </g>
+    <path d="M-96 78c26-44 84-46 112-14" fill="none" stroke="#c8ff00" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+  </g>
+  <text x="256" y="369" text-anchor="middle" font-family="Arial Black, Arial Narrow, Impact, sans-serif" font-size="57" font-weight="900" letter-spacing="1" fill="#f3f3ea" textLength="302" lengthAdjust="spacingAndGlyphs">HABESHA</text>
+  <text x="256" y="427" text-anchor="middle" font-family="Arial Black, Arial Narrow, Impact, sans-serif" font-size="57" font-weight="900" letter-spacing="4" fill="#f3f3ea" textLength="184" lengthAdjust="spacingAndGlyphs">IRON</text>
+  <rect x="108" y="443" width="296" height="31" rx="3" fill="#c8ff00" />
+  <text x="256" y="464" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.6" fill="#050505" textLength="264" lengthAdjust="spacingAndGlyphs">FITNESS MANUFACTURE</text>
+</svg>

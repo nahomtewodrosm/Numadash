@@ -1,0 +1,44 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+export function InstallPrompt() {
+  const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const handleBeforeInstall = (value: Event) => {
+      value.preventDefault();
+      setEvent(value as BeforeInstallPromptEvent);
+      setVisible(true);
+    };
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+    return () =>
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+  }, []);
+
+  if (!visible || !event) return null;
+
+  return (
+    <div className="fixed inset-x-3 bottom-3 z-[75] mx-auto flex max-w-sm items-center justify-between gap-3 border border-acid/40 bg-surface px-4 py-3 shadow-panel">
+      <p className="text-xs text-ink-soft">Install Habesha Iron for faster access.</p>
+      <button
+        type="button"
+        className="btn-acid h-9 shrink-0 px-3"
+        onClick={async () => {
+          await event.prompt();
+          await event.userChoice;
+          setVisible(false);
+          setEvent(null);
+        }}
+      >
+        Install
+      </button>
+    </div>
+  );
+}

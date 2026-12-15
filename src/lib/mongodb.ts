@@ -6,14 +6,14 @@ interface MongooseCache {
 }
 
 declare global {
-  var __numaMongoose: MongooseCache | undefined;
+  var __habeshaMongoose: MongooseCache | undefined;
 }
 
 const cache: MongooseCache =
-  globalThis.__numaMongoose ?? { connection: null, promise: null };
+  globalThis.__habeshaMongoose ?? { connection: null, promise: null };
 
 if (process.env.NODE_ENV !== "production") {
-  globalThis.__numaMongoose = cache;
+  globalThis.__habeshaMongoose = cache;
 }
 
 export function isMongoConfigured(): boolean {
@@ -21,9 +21,9 @@ export function isMongoConfigured(): boolean {
 }
 
 /**
- * Prefer an explicit MONGODB_DB, then the database in the URI, then the
- * project default. Passing a name to Mongoose avoids falling back to the
- * shared `test` database on cluster URIs that omit a path.
+ * Prefer an explicit MONGODB_DB, then the database named in the URI, then the
+ * project default. This prevents Atlas cluster URIs without a path from
+ * silently writing into the shared `test` database.
  */
 export function getDatabaseName(): string | null {
   if (!process.env.MONGODB_URI) return null;
@@ -32,9 +32,9 @@ export function getDatabaseName(): string | null {
   try {
     const url = new URL(process.env.MONGODB_URI);
     const fromUri = url.pathname.replace(/^\//, "");
-    return fromUri || "numa-run";
+    return fromUri || "habesha-iron";
   } catch {
-    return "numa-run";
+    return "habesha-iron";
   }
 }
 
@@ -43,7 +43,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
 
   if (!uri) {
     throw new Error(
-      "MONGODB_URI is not configured. Add it to .env.local to enable the global leaderboard.",
+      "MONGODB_URI is not configured. Add it to .env and restart the server.",
     );
   }
 
@@ -51,7 +51,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
 
   if (!cache.promise) {
     cache.promise = mongoose.connect(uri, {
-      dbName: getDatabaseName() ?? "numa-run",
+      dbName: getDatabaseName() ?? "habesha-iron",
       bufferCommands: false,
       serverSelectionTimeoutMS: 8_000,
       maxPoolSize: 10,
