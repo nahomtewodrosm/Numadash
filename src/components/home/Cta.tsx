@@ -23,7 +23,7 @@ export function Cta() {
               <br />
               <span className="text-stroke-acid">to lift?</span>
             </h2>
-            <p className="mx-auto mt-7 max-w-md text-sm leading-6 text-muted">
+            <p className="mx-auto mt-7 max-w-md pt-4 text-sm leading-6 text-muted">
               Pick it from the shop, send your details, and the admin will
               confirm stock and delivery with you on Telegram. No checkout maze.
             </p>

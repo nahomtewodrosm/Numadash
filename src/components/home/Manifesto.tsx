@@ -27,14 +27,14 @@ export function Manifesto() {
               <span className="text-acid">Made here.</span>
             </h2>
             <div className="mt-7 max-w-lg space-y-5">
-              <p className="text-sm leading-7 text-ink-soft">
+              <p className="pt-4 text-sm leading-7 text-ink-soft">
                 Habesha Iron started with one welding bay and a stubborn idea:
                 Ethiopian gyms should not have to import their strength. Today we
                 cut, weld and powder-coat commercial equipment in Addis — racks,
                 benches, cable stations — then deliver it to studios, hotels and
                 home floors across the country.
               </p>
-              <p className="text-sm leading-7 text-muted">
+              <p className="pt-4 text-sm leading-7 text-muted">
                 No middlemen. No container waiting times. If a weld fails, you
                 call the workshop that made it. That is the whole point.
               </p>

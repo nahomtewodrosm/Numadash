@@ -74,13 +74,14 @@ function parseCartSnapshot(snapshot: string): CartItem[] {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(() =>
-    typeof window === "undefined" ? [] : readCartItems(),
-  );
+  const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const hydrationTimer = window.setTimeout(() => setHydrated(true), 0);
+    const hydrationTimer = window.setTimeout(() => {
+      setItems(readCartItems());
+      setHydrated(true);
+    }, 0);
 
     const handleStorage = (event: StorageEvent) => {
       if (event.key === CART_STORAGE_KEY) setItems(readCartItems());

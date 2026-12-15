@@ -135,7 +135,7 @@ export function ProductCard({
           )}
         >
           <PlusIcon className="size-3" />
-          {soldOut ? "Out" : added ? "Added" : "Add"}
+          {soldOut ? "Out" : added ? "Added to cart" : "Add"}
         </button>
       </div>
     </article>

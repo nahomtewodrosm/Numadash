@@ -25,7 +25,7 @@ export function Collection({ products }: { products: Product[] }) {
               </h2>
             </div>
             <div className="max-w-xs pb-1">
-              <p className="text-sm leading-6 text-muted">
+              <p className="pt-4 text-sm leading-6 text-muted">
                 Every piece is built in our Addis workshop, load-checked and
                 finished by hand. Limited stock — the admin dashboard is the
                 live inventory.
