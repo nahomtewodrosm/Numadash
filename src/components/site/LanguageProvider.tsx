@@ -25,12 +25,11 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-
-  useEffect(() => {
+  const [language, setLanguageState] = useState<Language>(() => {
+    if (typeof window === "undefined") return "en";
     const saved = window.localStorage.getItem("hif-language");
-    if (saved === "am" || saved === "en") setLanguageState(saved);
-  }, []);
+    return saved === "am" || saved === "en" ? saved : "en";
+  });
 
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);

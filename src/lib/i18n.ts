@@ -9,7 +9,6 @@ const translations: Record<string, string> = {
   "Home": "መነሻ",
   "Shop": "ሱቅ",
   "Collection": "ስብስብ",
-  "Workshop": "የስራ ቦታ",
   "Contact": "ያግኙን",
   "Cart": "ጋሪ",
   "Admin": "አስተዳዳሪ",

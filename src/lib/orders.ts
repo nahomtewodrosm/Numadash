@@ -3,7 +3,6 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { OrderModel, type OrderRecord } from "@/models/Order";
 import { ProductModel } from "@/models/Product";
 import { normalizeTelegram } from "@/lib/validation";
-import { formatETB } from "@/lib/format";
 import type { Order, OrderStatus } from "@/types/catalog";
 import type { z } from "zod";
 import type { orderInputSchema } from "@/lib/validation";
