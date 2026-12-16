@@ -22,6 +22,9 @@
   --success: #74f2a5;
   --shadow-color: rgba(0, 0, 0, 0.65);
   --grid-line: rgba(200, 255, 0, 0.06);
+  --font-anton: "Arial Narrow", "Arial", sans-serif;
+  --font-space-grotesk: "Segoe UI", system-ui, sans-serif;
+  --font-jetbrains-mono: "Cascadia Mono", Consolas, monospace;
 }
 
 @theme inline {

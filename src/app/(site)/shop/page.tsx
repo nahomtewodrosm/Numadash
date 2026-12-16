@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/shop" },
 };
 
+export const dynamic = "force-dynamic";
+
 interface ShopPageProps {
   searchParams: Promise<{
     category?: string | string[];

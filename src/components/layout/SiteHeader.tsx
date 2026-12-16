@@ -27,7 +27,7 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { count, hydrated } = useCart();
+  const { count } = useCart();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -38,7 +38,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/80 backdrop-blur-xl">
-      <div className="container-page flex h-[72px] items-center justify-between gap-4">
+      <div className="container-page flex h-18 items-center justify-between gap-4">
         <LogoLockup />
 
         <nav
@@ -56,9 +56,6 @@ export function SiteHeader() {
                   : "text-ink-soft hover:text-acid",
               )}
             >
-              <span className="text-acid/60 transition-colors group-hover:text-acid">
-                .
-              </span>
               {link.label}
             </Link>
           ))}
@@ -92,11 +89,11 @@ export function SiteHeader() {
           <Link
             href="/cart"
             className="relative inline-flex h-9 items-center gap-2 rounded-full border border-line px-3 font-mono text-[9px] tracking-[0.14em] text-ink-soft transition-colors hover:border-acid/60 hover:text-acid"
-            aria-label={`Cart with ${hydrated ? count : 0} items`}
+            aria-label={`Cart with ${count} items`}
           >
             <CartIcon className="size-4" />
             <span className="hidden sm:inline">CART</span>
-            <span className="text-acid">[{hydrated ? count : 0}]</span>
+            <span className="text-acid">[{count}]</span>
           </Link>
 
           <Link
@@ -104,14 +101,6 @@ export function SiteHeader() {
             className="admin-link hidden h-9 items-center rounded-full border border-line px-3 font-mono text-[9px] tracking-[0.14em] text-muted transition-colors hover:border-acid/60 hover:text-acid sm:inline-flex"
           >
             ADMIN
-          </Link>
-
-          <Link
-            href="/shop"
-            className="hidden h-9 items-center gap-2 rounded-full bg-acid px-4 font-mono text-[9px] font-semibold tracking-[0.14em] text-acid-ink transition-colors hover:bg-acid-strong sm:inline-flex"
-          >
-            SHOP
-            <ArrowUpRight className="size-3.5" />
           </Link>
 
           <button

@@ -5,7 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { useCart } from "@/components/cart/CartProvider";
 import { useToast } from "@/components/ui/Toast";
-import { ArrowUpRight, PlusIcon } from "@/components/ui/Icons";
+import { ArrowUpRight, CheckIcon, PlusIcon } from "@/components/ui/Icons";
 import { formatETB } from "@/lib/format";
 import type { Product } from "@/types/catalog";
 
@@ -131,7 +131,11 @@ export function ProductCard({
                 : "border-line text-ink-soft hover:border-acid hover:bg-acid hover:text-acid-ink",
           )}
         >
-          <PlusIcon className="size-3" />
+          {added ? (
+            <CheckIcon className="size-3" />
+          ) : (
+            <PlusIcon className="size-3" />
+          )}
           {soldOut ? "Out" : added ? "Added to cart" : "Add"}
         </button>
       </div>

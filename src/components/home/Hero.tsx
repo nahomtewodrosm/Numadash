@@ -7,16 +7,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "framer-motion";
 import { LogoMark } from "@/components/layout/Logo";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  TelegramIcon,
-} from "@/components/ui/Icons";
+import { ArrowRight, ArrowUpRight, TelegramIcon } from "@/components/ui/Icons";
 import { site } from "@/lib/site";
 
 const GymScene = dynamic(
-  () =>
-    import("@/components/three/GymScene").then((module) => module.GymScene),
+  () => import("@/components/three/GymScene").then((module) => module.GymScene),
   { ssr: false, loading: () => null },
 );
 
@@ -55,8 +50,8 @@ export function Hero() {
     ).connection;
     return Boolean(
       connection?.saveData ||
-        connection?.effectiveType === "slow-2g" ||
-        connection?.effectiveType === "2g",
+      connection?.effectiveType === "slow-2g" ||
+      connection?.effectiveType === "2g",
     );
   });
   const showLoader = !reduceMotion && !seenIntro && !introDone;
@@ -162,12 +157,12 @@ export function Hero() {
     <section
       ref={section}
       id="top"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-paper"
+      className="relative isolate min-h-svhoverflow-hidden bg-paper"
     >
       {showLoader ? (
         <div
           ref={loader}
-          className="fixed inset-0 z-[95] flex flex-col items-center justify-center gap-7 bg-paper"
+          className="fixed inset-0 z-95 flex flex-col items-center justify-center gap-7 bg-paper"
           aria-hidden="true"
         >
           <LogoMark className="size-20 sm:size-24" />
@@ -212,21 +207,18 @@ export function Hero() {
         </div>
       </div>
 
-      <div
-        ref={canvasWrap}
-        className="absolute inset-0 z-10 h-full w-full"
-      >
+      <div ref={canvasWrap} className="absolute inset-0 z-10 h-full w-full">
         {!lowBandwidth ? <GymScene /> : null}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-paper/25 via-transparent to-paper" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-paper/25 via-transparent to-paper" />
       </div>
 
-      <div className="pointer-events-none relative z-20 container-page flex min-h-[100svh] flex-col justify-end pt-28 pb-5">
+      <div className="pointer-events-none relative z-20 container-page flex min-h-svh flex-col justify-end pt-28 pb-5">
         <div className="pointer-events-auto grid items-end gap-8 pb-8 lg:grid-cols-[1fr_auto]">
           <div className="max-w-xl">
             <p className="hero-fade mt-4 pt-4 max-w-md text-sm leading-6 text-ink-soft sm:text-[15px]">
-              Commercial-grade dumbbells, racks and cable stations. Cut,
-              welded and finished by hand — then shipped to your floor
-              anywhere in Ethiopia.
+              Commercial-grade dumbbells, racks and cable stations. Cut, welded
+              and finished by hand then shipped to your floor anywhere in
+              Ethiopia.
             </p>
             <div className="hero-fade mt-6 flex flex-wrap items-center gap-3">
               <Link href="/shop" className="btn-acid">
@@ -245,7 +237,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero-fade hidden w-[260px] border border-line bg-paper/55 p-5 backdrop-blur-md lg:block">
+          <div className="hero-fade hidden w-65 border border-line bg-paper/55 p-5 backdrop-blur-md lg:block">
             <p className="micro text-muted">Built for the long haul</p>
             <dl className="mt-4 space-y-3">
               {[
@@ -274,7 +266,7 @@ export function Hero() {
             href="#collection"
             className="pointer-events-auto inline-flex items-center gap-2 font-mono text-[9px] tracking-[0.16em] text-muted uppercase transition-colors hover:text-acid"
           >
-            Scroll · Next
+            Scroll Next
             <ArrowRight className="size-3.5 rotate-90" />
           </a>
           <div className="hidden items-center gap-1.5 sm:flex">

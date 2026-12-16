@@ -53,7 +53,8 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     cache.promise = mongoose.connect(uri, {
       dbName: getDatabaseName() ?? "habesha-iron",
       bufferCommands: false,
-      serverSelectionTimeoutMS: 8_000,
+      serverSelectionTimeoutMS: 3_000,
+      connectTimeoutMS: 3_000,
       maxPoolSize: 10,
     });
   }
